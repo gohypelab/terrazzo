@@ -17,7 +17,10 @@ function isISO(value) {
 export function formatDate(value) {
   if (!value) return "";
   if (!isISO(value)) return value;
-  return new Date(value).toLocaleDateString();
+  // JavaScript reads "YYYY-MM-DD" as UTC midnight, which is the previous day
+  // west of UTC. Without an offset, a date-time is read as local time.
+  const date = new Date(value.length === 10 ? `${value}T00:00:00` : value);
+  return date.toLocaleDateString();
 }
 
 export function formatDateTime(value) {
